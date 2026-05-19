@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="Cloud Verse – Democratising Cloud, AI, ML & Quantum Computing. Earn without investment."/>
+<title>Cloud Verse | Where Bits Become Qubits</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Syne:wght@400;500;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#0F1535;--bg2:#141B3D;--bg3:#1A2350;
+  --purple:#7B5CF0;--purple2:#A78BFA;--cyan:#00D4FF;--cyan2:#67E8F9;
+  --green:#10B981;--amber:#F59E0B;--pink:#EC4899;
+  --text:#E8EAFF;--text2:#9BA3D4;--text3:#5A648C;
+  --border:rgba(123,92,240,0.2);--border2:rgba(0,212,255,0.15);
+  --card:rgba(20,28,70,0.85);
+  --font-head:'Orbitron',monospace;
+  --font-body:'Syne',sans-serif;
+  --r:12px;--r2:20px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:16px;line-height:1.7;overflow-x:hidden;}
+
+/* ---- NAV ---- */
+nav{position:fixed;top:0;left:0;right:0;z-index:999;background:rgba(6,9,26,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0 5%;}
+.nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:64px;}
+.logo{font-family:var(--font-head);font-size:1.2rem;font-weight:900;background:linear-gradient(135deg,var(--purple2),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:2px;cursor:pointer;}
+.logo span{font-size:.6rem;display:block;color:var(--text2);-webkit-text-fill-color:var(--text2);letter-spacing:3px;text-transform:uppercase;margin-top:-4px;}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{color:var(--text2);text-decoration:none;font-size:.85rem;font-weight:500;letter-spacing:1px;text-transform:uppercase;transition:.2s;cursor:pointer;}
+.nav-links a:hover{color:var(--cyan);}
+.nav-cta{background:linear-gradient(135deg,var(--purple),var(--cyan));border:none;color:#fff;padding:.5rem 1.25rem;border-radius:50px;font-family:var(--font-body);font-size:.8rem;font-weight:700;letter-spacing:1px;cursor:pointer;transition:.2s;}
+.nav-cta:hover{opacity:.85;transform:scale(1.03);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;}
+.hamburger span{width:22px;height:2px;background:var(--text);display:block;transition:.2s;}
+.mobile-menu{display:none;position:fixed;top:64px;left:0;right:0;background:rgba(6,9,26,.97);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:1.5rem 5%;z-index:998;}
+.mobile-menu.open{display:block;}
+.mobile-menu a{display:block;color:var(--text2);text-decoration:none;padding:.75rem 0;border-bottom:1px solid var(--border);font-size:.9rem;font-weight:500;text-transform:uppercase;letter-spacing:1px;cursor:pointer;}
+.mobile-menu a:hover{color:var(--cyan);}
+
+/* ---- PAGES ---- */
+.page{display:none;padding-top:64px;}
+.page.active{display:block;}
+
+/* ---- HERO ---- */
+.hero{min-height:calc(100vh - 64px);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:4rem 5%;}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 50% at 50% 0%,rgba(123,92,240,.15) 0%,transparent 70%),radial-gradient(ellipse 60% 40% at 80% 80%,rgba(0,212,255,.08) 0%,transparent 60%);}
+.grid-overlay{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:60px 60px;opacity:.15;}
+.hero-content{position:relative;z-index:2;text-align:center;max-width:860px;}
+.hero-badge{display:inline-block;background:rgba(123,92,240,.15);border:1px solid rgba(123,92,240,.4);color:var(--purple2);padding:.4rem 1rem;border-radius:50px;font-size:.75rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:2rem;}
+.hero h1{font-family:var(--font-head);font-size:clamp(2rem,6vw,4.5rem);font-weight:900;line-height:1.1;letter-spacing:-1px;margin-bottom:1.5rem;}
+.hero h1 .line2{background:linear-gradient(135deg,var(--purple2),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero p{font-size:1.1rem;color:var(--text2);max-width:600px;margin:0 auto 2.5rem;}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+.btn-primary{background:linear-gradient(135deg,var(--purple),var(--cyan));color:#fff;padding:.8rem 2rem;border-radius:50px;font-weight:700;font-size:.9rem;border:none;cursor:pointer;letter-spacing:1px;transition:.2s;}
+.btn-primary:hover{opacity:.85;transform:translateY(-2px);}
+.btn-outline{background:transparent;color:var(--text);padding:.8rem 2rem;border-radius:50px;font-weight:700;font-size:.9rem;border:1px solid var(--border);cursor:pointer;letter-spacing:1px;transition:.2s;}
+.btn-outline:hover{border-color:var(--cyan);color:var(--cyan);}
+.hero-stats{display:flex;gap:3rem;justify-content:center;margin-top:4rem;flex-wrap:wrap;}
+.stat{text-align:center;}
+.stat-num{font-family:var(--font-head);font-size:1.8rem;font-weight:900;background:linear-gradient(135deg,var(--purple2),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.stat-label{font-size:.75rem;color:var(--text3);text-transform:uppercase;letter-spacing:2px;margin-top:.25rem;}
+
+/* ---- FLOATING ORBS ---- */
+.orb{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none;}
+.orb1{width:400px;height:400px;background:radial-gradient(circle,rgba(123,92,240,.2),transparent);top:-100px;right:-100px;}
+.orb2{width:300px;height:300px;background:radial-gradient(circle,rgba(0,212,255,.15),transparent);bottom:0;left:-80px;}
+
+/* ---- SECTIONS ---- */
+section{padding:5rem 5%;max-width:1200px;margin:0 auto;}
+.section-tag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--cyan);margin-bottom:1rem;}
+.section-title{font-family:var(--font-head);font-size:clamp(1.5rem,3vw,2.5rem);font-weight:700;margin-bottom:.75rem;letter-spacing:-0.5px;}
+.section-sub{color:var(--text2);font-size:1rem;max-width:560px;margin-bottom:3rem;}
+
+/* ---- CARDS GRID ---- */
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r2);padding:1.75rem;transition:.25s;position:relative;overflow:hidden;}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--purple),var(--cyan));opacity:0;transition:.25s;}
+.card:hover{border-color:rgba(123,92,240,.5);transform:translateY(-4px);}
+.card:hover::before{opacity:1;}
+.card-icon{width:48px;height:48px;border-radius:var(--r);display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:1.25rem;}
+.card-icon.purple{background:rgba(123,92,240,.15);}
+.card-icon.cyan{background:rgba(0,212,255,.1);}
+.card-icon.green{background:rgba(16,185,129,.1);}
+.card-icon.amber{background:rgba(245,158,11,.1);}
+.card-icon.pink{background:rgba(236,72,153,.1);}
+.card h3{font-family:var(--font-head);font-size:1rem;font-weight:700;margin-bottom:.6rem;letter-spacing:.5px;}
+.card p{color:var(--text2);font-size:.9rem;line-height:1.6;}
+.card-link{display:inline-flex;align-items:center;gap:.4rem;color:var(--cyan);font-size:.82rem;font-weight:600;margin-top:1rem;text-decoration:none;cursor:pointer;letter-spacing:.5px;}
+.card-link:hover{gap:.6rem;}
+
+/* ---- AFFILIATE TABLE ---- */
+.aff-table{width:100%;border-collapse:separate;border-spacing:0;overflow:hidden;border-radius:var(--r2);border:1px solid var(--border);}
+.aff-table th{background:rgba(123,92,240,.12);color:var(--text2);font-size:.75rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:.9rem 1rem;text-align:left;border-bottom:1px solid var(--border);}
+.aff-table td{padding:.85rem 1rem;font-size:.88rem;border-bottom:1px solid rgba(123,92,240,.08);vertical-align:middle;}
+.aff-table tr:last-child td{border-bottom:none;}
+.aff-table tr:hover td{background:rgba(123,92,240,.05);}
+.tag{display:inline-block;padding:.25rem .65rem;border-radius:50px;font-size:.7rem;font-weight:700;letter-spacing:.5px;}
+.tag.cloud{background:rgba(0,212,255,.1);color:var(--cyan2);}
+.tag.ai{background:rgba(123,92,240,.15);color:var(--purple2);}
+.tag.quantum{background:rgba(236,72,153,.1);color:#F9A8D4;}
+.tag.ml{background:rgba(16,185,129,.1);color:#6EE7B7;}
+.earn-badge{color:var(--green);font-weight:700;font-size:.85rem;}
+.aff-link{background:linear-gradient(135deg,var(--purple),var(--cyan));color:#fff;padding:.3rem .85rem;border-radius:50px;font-size:.75rem;font-weight:700;border:none;cursor:pointer;letter-spacing:.5px;transition:.2s;text-decoration:none;}
+.aff-link:hover{opacity:.8;}
+
+/* ---- CALCULATOR ---- */
+.calc-wrap{background:var(--card);border:1px solid var(--border);border-radius:var(--r2);padding:2rem;max-width:700px;}
+.calc-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;margin-bottom:1.5rem;}
+.cloud-col{background:rgba(12,17,40,.6);border:1px solid var(--border);border-radius:var(--r);padding:1.25rem;text-align:center;}
+.cloud-col h4{font-family:var(--font-head);font-size:.7rem;font-weight:700;letter-spacing:1px;margin-bottom:.5rem;}
+.cloud-col h4.aws{color:#FF9900;}
+.cloud-col h4.azure{color:#0078D4;}
+.cloud-col h4.gcp{color:#4285F4;}
+.price-display{font-family:var(--font-head);font-size:1.5rem;font-weight:900;margin:.5rem 0;}
+.price-display.aws{color:#FF9900;}
+.price-display.azure{color:#0078D4;}
+.price-display.gcp{color:#4285F4;}
+.price-label{font-size:.7rem;color:var(--text3);}
+.slider-group{margin-bottom:1.25rem;}
+.slider-group label{display:flex;justify-content:space-between;font-size:.82rem;color:var(--text2);margin-bottom:.4rem;}
+.slider-group label span{color:var(--cyan);font-weight:700;}
+input[type=range]{width:100%;accent-color:var(--purple);height:4px;cursor:pointer;}
+
+/* ---- NEWSLETTER ---- */
+.nl-box{background:linear-gradient(135deg,rgba(123,92,240,.15),rgba(0,212,255,.08));border:1px solid var(--border);border-radius:var(--r2);padding:3rem;text-align:center;}
+.nl-box h2{font-family:var(--font-head);font-size:clamp(1.2rem,2.5vw,1.8rem);font-weight:700;margin-bottom:.75rem;}
+.nl-box p{color:var(--text2);margin-bottom:1.75rem;font-size:.95rem;}
+.nl-form{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;}
+.nl-form input{background:rgba(6,9,26,.6);border:1px solid var(--border);color:var(--text);padding:.75rem 1.25rem;border-radius:50px;font-family:var(--font-body);font-size:.9rem;min-width:260px;outline:none;}
+.nl-form input:focus{border-color:var(--cyan);}
+
+/* ---- TOOLS PAGE ---- */
+.tools-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:2rem;}
+.tool-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r2);padding:2rem;overflow:hidden;}
+.tool-card h3{font-family:var(--font-head);font-size:1rem;font-weight:700;margin-bottom:.5rem;letter-spacing:.5px;}
+.tool-badge{display:inline-block;padding:.2rem .6rem;border-radius:4px;font-size:.65rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:1rem;}
+.tool-badge.free{background:rgba(16,185,129,.15);color:#6EE7B7;}
+.tool-badge.premium{background:rgba(245,158,11,.15);color:#FCD34D;}
+
+/* ---- BLOG ---- */
+.blog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.75rem;}
+.post-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r2);overflow:hidden;transition:.25s;cursor:pointer;}
+.post-card:hover{border-color:rgba(0,212,255,.4);transform:translateY(-3px);}
+.post-img{height:160px;display:flex;align-items:center;justify-content:center;font-size:3rem;position:relative;overflow:hidden;}
+.post-img.c1{background:linear-gradient(135deg,rgba(123,92,240,.2),rgba(0,212,255,.1));}
+.post-img.c2{background:linear-gradient(135deg,rgba(16,185,129,.2),rgba(0,212,255,.1));}
+.post-img.c3{background:linear-gradient(135deg,rgba(236,72,153,.2),rgba(123,92,240,.1));}
+.post-img.c4{background:linear-gradient(135deg,rgba(245,158,11,.2),rgba(16,185,129,.1));}
+.post-img.c5{background:linear-gradient(135deg,rgba(0,212,255,.2),rgba(236,72,153,.1));}
+.post-img.c6{background:linear-gradient(135deg,rgba(123,92,240,.3),rgba(245,158,11,.1));}
+.post-body{padding:1.25rem;}
+.post-tag{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--cyan);margin-bottom:.5rem;}
+.post-body h3{font-size:1rem;font-weight:700;line-height:1.4;margin-bottom:.5rem;font-family:var(--font-head);font-size:.95rem;letter-spacing:.3px;}
+.post-body p{color:var(--text2);font-size:.83rem;line-height:1.6;margin-bottom:1rem;}
+.post-meta{font-size:.72rem;color:var(--text3);display:flex;gap:1rem;}
+
+/* ---- RESOURCES PAGE ---- */
+.res-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.25rem;}
+.res-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:1.25rem;display:flex;gap:.9rem;align-items:flex-start;transition:.2s;}
+.res-card:hover{border-color:var(--cyan);transform:translateX(4px);}
+.res-icon{font-size:1.5rem;min-width:36px;}
+.res-info h4{font-size:.88rem;font-weight:700;margin-bottom:.25rem;}
+.res-info p{font-size:.78rem;color:var(--text2);line-height:1.5;}
+.res-info .dl-btn{display:inline-block;margin-top:.5rem;color:var(--green);font-size:.75rem;font-weight:700;cursor:pointer;letter-spacing:.5px;}
+.res-info .dl-btn:hover{color:#34D399;}
+
+/* ---- CONTACT ---- */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;}
+.contact-form{background:var(--card);border:1px solid var(--border);border-radius:var(--r2);padding:2rem;}
+.form-group{margin-bottom:1.25rem;}
+.form-group label{display:block;font-size:.8rem;font-weight:700;color:var(--text2);margin-bottom:.4rem;letter-spacing:.5px;text-transform:uppercase;}
+.form-group input,.form-group textarea,.form-group select{width:100%;background:rgba(6,9,26,.7);border:1px solid var(--border);color:var(--text);padding:.75rem 1rem;border-radius:var(--r);font-family:var(--font-body);font-size:.9rem;outline:none;transition:.2s;}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--cyan);}
+.form-group textarea{height:120px;resize:vertical;}
+.form-group select option{background:#0C1128;}
+.contact-info h3{font-family:var(--font-head);font-size:1.1rem;font-weight:700;margin-bottom:1.5rem;letter-spacing:.5px;}
+.contact-item{display:flex;gap:1rem;align-items:flex-start;margin-bottom:1.5rem;}
+.contact-item-icon{width:42px;height:42px;border-radius:var(--r);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;}
+.contact-item h4{font-size:.85rem;font-weight:700;margin-bottom:.2rem;}
+.contact-item p{color:var(--text2);font-size:.82rem;}
+.cal-btn{width:100%;background:linear-gradient(135deg,rgba(123,92,240,.15),rgba(0,212,255,.08));border:1px solid var(--border);color:var(--text);padding:1rem;border-radius:var(--r);font-family:var(--font-body);font-size:.9rem;font-weight:700;cursor:pointer;margin-top:1.5rem;transition:.2s;letter-spacing:.5px;}
+.cal-btn:hover{border-color:var(--cyan);color:var(--cyan);}
+
+/* ---- QUANTUM PAGE ---- */
+.qubit-visual{display:flex;justify-content:center;margin:2rem 0;}
+.qubit-svg{width:200px;height:200px;}
+.circuit-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:1.25rem;font-family:monospace;font-size:.82rem;color:var(--cyan2);overflow-x:auto;margin-top:1.5rem;}
+.circuit-card .gate{color:var(--purple2);}
+.circuit-card .wire{color:var(--text3);}
+
+/* ---- FOOTER ---- */
+footer{background:var(--bg2);border-top:1px solid var(--border);padding:3rem 5% 1.5rem;margin-top:4rem;}
+.footer-inner{max-width:1200px;margin:0 auto;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem;}
+.footer-brand .logo-f{font-family:var(--font-head);font-size:1.1rem;font-weight:900;background:linear-gradient(135deg,var(--purple2),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:2px;}
+.footer-brand p{color:var(--text2);font-size:.85rem;margin-top:.75rem;line-height:1.6;max-width:260px;}
+.footer-col h4{font-family:var(--font-head);font-size:.7rem;font-weight:700;letter-spacing:2px;color:var(--text2);text-transform:uppercase;margin-bottom:1rem;}
+.footer-col a{display:block;color:var(--text3);text-decoration:none;font-size:.82rem;margin-bottom:.5rem;transition:.15s;cursor:pointer;}
+.footer-col a:hover{color:var(--cyan);}
+.footer-bottom{border-top:1px solid var(--border);padding-top:1.25rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:gap;}
+.footer-bottom p{font-size:.75rem;color:var(--text3);}
+.social-links{display:flex;gap:.75rem;}
+.social-links a{width:34px;height:34px;border-radius:50%;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--text3);text-decoration:none;font-size:.8rem;font-weight:700;transition:.2s;}
+.social-links a:hover{border-color:var(--cyan);color:var(--cyan);}
+
+/* ---- ANIMATIONS ---- */
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-12px);}}
+@keyframes pulse{0%,100%{opacity:.4;}50%{opacity:.9;}}
+@keyframes spin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+.floating{animation:float 4s ease-in-out infinite;}
+.pulse-ring{animation:pulse 2s ease-in-out infinite;}
+
+/* ---- RESPONSIVE ---- */
+@media(max-width:768px){
+  .nav-links,.nav-cta{display:none;}
+  .hamburger{display:flex;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .contact-grid{grid-template-columns:1fr;}
+  .calc-row{grid-template-columns:1fr;}
+  .hero-stats{gap:1.5rem;}
+}
+@media(max-width:480px){
+  .footer-grid{grid-template-columns:1fr;}
+  section{padding:3rem 5%;}
+}
+
+/* ---- TOAST ---- */
+.toast{position:fixed;bottom:2rem;right:2rem;background:linear-gradient(135deg,var(--purple),var(--cyan));color:#fff;padding:.75rem 1.5rem;border-radius:50px;font-size:.85rem;font-weight:700;z-index:9999;transform:translateY(100px);opacity:0;transition:.3s;pointer-events:none;}
+.toast.show{transform:translateY(0);opacity:1;}
+
+/* ---- SCROLL-IN ---- */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .5s ease,transform .5s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="logo" onclick="showPage('home')">CLOUD VERSE<span>Where bits become qubits</span></div>
+    <ul class="nav-links">
+      <li><a onclick="showPage('cloud')">Cloud</a></li>
+      <li><a onclick="showPage('aiml')">AI / ML</a></li>
+      <li><a onclick="showPage('quantum')">Quantum</a></li>
+      <li><a onclick="showPage('resources')">Resources</a></li>
+      <li><a onclick="showPage('affiliate')">Affiliate Deals</a></li>
+      <li><a onclick="showPage('blog')">Blog</a></li>
+    </ul>
+    <button class="nav-cta" onclick="showPage('contact')">Book a Call</button>
+    <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a onclick="showPage('home');toggleMenu()">Home</a>
+  <a onclick="showPage('cloud');toggleMenu()">Cloud Computing</a>
+  <a onclick="showPage('aiml');toggleMenu()">AI / ML</a>
+  <a onclick="showPage('quantum');toggleMenu()">Quantum</a>
+  <a onclick="showPage('resources');toggleMenu()">Resources</a>
+  <a onclick="showPage('affiliate');toggleMenu()">Affiliate Deals</a>
+  <a onclick="showPage('blog');toggleMenu()">Blog</a>
+  <a onclick="showPage('contact');toggleMenu()">Contact / Book a Call</a>
+</div>
+
+<!-- ========== HOME PAGE ========== -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="grid-overlay"></div>
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="hero-content">
+      <div class="hero-badge">🚀 Zero Investment · 100% Bootstrapped</div>
+      <h1>Democratising<br><span class="line2">Cloud, AI &amp; Quantum</span></h1>
+      <p>Your gateway to Cloud Computing, Machine Learning, and Quantum — learn, earn, and grow without spending a rupee upfront.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="showPage('resources')">Explore Resources</button>
+        <button class="btn-outline" onclick="showPage('affiliate')">View Affiliate Deals</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num">₹50K+</div><div class="stat-label">Monthly Potential</div></div>
+        <div class="stat"><div class="stat-num">100+</div><div class="stat-label">Free Resources</div></div>
+        <div class="stat"><div class="stat-num">₹0</div><div class="stat-label">Investment Needed</div></div>
+        <div class="stat"><div class="stat-num">4</div><div class="stat-label">Revenue Streams</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHAT WE OFFER -->
+  <section class="reveal">
+    <div class="section-tag">What We Offer</div>
+    <h2 class="section-title">Your Complete Tech Ecosystem</h2>
+    <p class="section-sub">Everything you need to learn, build, and monetise modern cloud and quantum technologies — all free to start.</p>
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-icon cyan">☁️</div>
+        <h3>Cloud Computing</h3>
+        <p>Free cloud credits, tutorials, migration guides, and affiliate deals for AWS, GCP, Azure, and DigitalOcean.</p>
+        <a class="card-link" onclick="showPage('cloud')">Explore Cloud →</a>
+      </div>
+      <div class="card">
+        <div class="card-icon purple">🤖</div>
+        <h3>AI / Machine Learning</h3>
+        <p>Top free AI tools, prompt engineering guides, ML tutorials, and tools that actually pay you to use them.</p>
+        <a class="card-link" onclick="showPage('aiml')">Explore AI/ML →</a>
+      </div>
+      <div class="card">
+        <div class="card-icon pink">⚛️</div>
+        <h3>Quantum Computing</h3>
+        <p>Beginner-friendly qubit concepts, free simulators, circuit builder, and quantum career guidance.</p>
+        <a class="card-link" onclick="showPage('quantum')">Explore Quantum →</a>
+      </div>
+      <div class="card">
+        <div class="card-icon green">📦</div>
+        <h3>Digital Resources</h3>
+        <p>Free eBooks, cheat sheets, prompt libraries, and cloud architecture templates — downloadable instantly.</p>
+        <a class="card-link" onclick="showPage('resources')">Browse Resources →</a>
+      </div>
+      <div class="card">
+        <div class="card-icon amber">💰</div>
+        <h3>Affiliate Deals</h3>
+        <p>Handpicked affiliate programmes with real commissions — DigitalOcean, Jasper AI, Coursera, and more.</p>
+        <a class="card-link" onclick="showPage('affiliate')">View Deals →</a>
+      </div>
+      <div class="card">
+        <div class="card-icon cyan">🛠️</div>
+        <h3>Free Tools</h3>
+        <p>Cloud pricing estimator, quantum circuit sandbox, and ML cost calculator — all browser-based, zero signup.</p>
+        <a class="card-link" onclick="showPage('tools')">Try Tools →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="reveal">
+    <div class="nl-box">
+      <div class="section-tag">Weekly Newsletter</div>
+      <h2>Quantum &amp; Cloud Insider</h2>
+      <p>Free weekly digest: top cloud deals, quantum breakthroughs, AI tools, and exclusive affiliate offers. No spam, unsubscribe anytime.</p>
+      <div class="nl-form">
+        <input type="email" placeholder="your@email.com" id="nlEmail"/>
+        <button class="btn-primary" onclick="subscribe()">Subscribe Free</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- LATEST BLOG POSTS (preview) -->
+  <section class="reveal">
+    <div class="section-tag">Latest Posts</div>
+    <h2 class="section-title">From the Blog</h2>
+    <p class="section-sub">Deep dives, tutorials, and guides to accelerate your cloud and quantum journey.</p>
+    <div class="blog-grid">
+      <div class="post-card" onclick="showPage('blog')">
+        <div class="post-img c1">☁️</div>
+        <div class="post-body">
+          <div class="post-tag">Cloud Computing</div>
+          <h3>Top 5 Free Cloud Credits in 2024 (AWS, GCP, Azure)</h3>
+          <p>Get $300–$1000 in cloud credits without a credit card. Here's exactly how.</p>
+          <div class="post-meta"><span>8 min read</span><span>Cloud</span></div>
+        </div>
+      </div>
+      <div class="post-card" onclick="showPage('blog')">
+        <div class="post-img c2">🤖</div>
+        <div class="post-body">
+          <div class="post-tag">AI Tools</div>
+          <h3>10 AI Tools That Pay You to Use Them</h3>
+          <p>Affiliate commissions, referral bonuses, and passive income from AI tools you'd use anyway.</p>
+          <div class="post-meta"><span>6 min read</span><span>AI/ML</span></div>
+        </div>
+      </div>
+      <div class="post-card" onclick="showPage('blog')">
+        <div class="post-img c3">⚛️</div>
+        <div class="post-body">
+          <div class="post-tag">Quantum</div>
+          <h3>Beginner's Guide to Quantum Computing (2024)</h3>
+          <p>From classical bits to qubits — explained with zero maths required.</p>
+          <div class="post-meta"><span>12 min read</span><span>Quantum</span></div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:2rem;">
+      <button class="btn-outline" onclick="showPage('blog')">View All Posts</button>
+    </div>
+  </section>
+</div>
+
+<!-- ========== CLOUD PAGE ========== -->
+<div class="page" id="page-cloud">
+  <section>
+    <div class="section-tag">Cloud Computing</div>
+    <h2 class="section-title">Master the Cloud</h2>
+    <p class="section-sub">Everything from cloud basics and free credits to advanced architecture patterns — curated for learners and builders.</p>
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-icon cyan">📚</div>
+        <h3>Cloud Basics</h3>
+        <p>IaaS vs PaaS vs SaaS, regions, availability zones, VPCs, and core concepts explained with real examples.</p>
+        <a class="card-link" onclick="showPage('blog')">Read Tutorials →</a>
+      </div>
+      <div class="card">
+        <div class="card-icon green">🎁</div>
+        <h3>Free Cloud Credits</h3>
+        <p>Get $300 Google Cloud, $750 AWS Activate, $200 DigitalOcean, and $200 Azure for free — step-by-step.</p>
+        <a class="card-link" onclick="showPage('affiliate')">Claim Credits →</a>
+      </div>
+      <div class="card">
+        <div class="card-icon amber">💸</div>
+        <h3>Affiliate: Best Cloud Hosting</h3>
+        <p>Earn real commissions promoting DigitalOcean ($25/referral), Vultr, Cloudways, and Hostinger.</p>
+        <a class="card-link" onclick="showPage('affiliate')">View Deals →</a>
+      </div>
+      <div class="card">
+        <div class="card-icon purple">🏗️</div>
+        <h3>Cloud Architecture</h3>
+        <p>Free architecture diagram templates, serverless patterns, microservices guides, and Terraform basics.</p>
+        <a class="card-link" onclick="showPage('resources')">Download Templates →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLOUD PRICING CALCULATOR TEASER -->
+  <section class="reveal">
+    <div class="section-tag">Free Tool</div>
+    <h2 class="section-title">Cloud Pricing Estimator</h2>
+    <p class="section-sub">Estimate monthly costs across AWS, Azure, and GCP with our free browser-based calculator.</p>
+    <button class="btn-primary" onclick="showPage('tools')">Open Calculator →</button>
+  </section>
+</div>
+
+<!-- ========== AI/ML PAGE ========== -->
+<div class="page" id="page-aiml">
+  <section>
+    <div class="section-tag">AI / Machine Learning</div>
+    <h2 class="section-title">AI That Works for You</h2>
+    <p class="section-sub">Tutorials, tool reviews, affiliate opportunities, and ML learning paths — all zero cost to start.</p>
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-icon purple">🧠</div>
+        <h3>ML Tutorials</h3>
+        <p>Linear regression to transformers — structured learning paths with free Colab notebooks included.</p>
+        <a class="card-link" onclick="showPage('blog')">Start Learning →</a>
+      </div>
+      <div class="card">
+        <div class="card-icon cyan">✨</div>
+        <h3>Top 10 Free AI Tools</h3>
+        <p>ChatGPT, Gemini, Claude, Hugging Face, Midjourney free tier, and 5 more tools you should try today.</p>
+        <a class="card-link" onclick="showPage('affiliate')">Explore Tools →</a>
+      </div>
+      <div class="card">
+        <div class="card-icon green">📝</div>
+        <h3>Prompt Engineering Guide</h3>
+        <p>Master zero-shot, few-shot, chain-of-thought, and ReAct prompting. Free 40-page PDF included.</p>
+        <a class="card-link" onclick="showPage('resources')">Download PDF →</a>
+      </div>
+      <div class="card">
+        <div class="card-icon amber">🔗</div>
+        <h3>Federated Learning (FL)</h3>
+        <p>Privacy-preserving ML — how FL works, real use cases in healthcare and finance, and free frameworks.</p>
+        <a class="card-link" onclick="showPage('blog')">Learn FL →</a>
+      </div>
+      <div class="card">
+        <div class="card-icon pink">📡</div>
+        <h3>IoT + ML Integration</h3>
+        <p>Deploy ML models on edge IoT devices — TensorFlow Lite, AWS Greengrass, and free project ideas.</p>
+        <a class="card-link" onclick="showPage('blog')">Explore IoT/ML →</a>
+      </div>
+      <div class="card">
+        <div class="card-icon purple">💼</div>
+        <h3>AI Consulting Side Hustle</h3>
+        <p>How to start AI consulting with zero money — client scripts, proposal templates, and Upwork tips.</p>
+        <a class="card-link" onclick="showPage('resources')">Get Templates →</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ========== QUANTUM PAGE ========== -->
+<div class="page" id="page-quantum">
+  <section>
+    <div class="section-tag">Quantum Computing</div>
+    <h2 class="section-title">Enter the Quantum Realm</h2>
+    <p class="section-sub">From superposition to quantum advantage — learn quantum computing with free simulators and hands-on exercises.</p>
+
+    <div class="qubit-visual floating">
+      <svg class="qubit-svg" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="100" cy="100" rx="80" ry="80" stroke="rgba(123,92,240,0.3)" stroke-width="1"/>
+        <ellipse cx="100" cy="100" rx="80" ry="30" stroke="rgba(0,212,255,0.4)" stroke-width="1" transform="rotate(-20 100 100)"/>
+        <ellipse cx="100" cy="100" rx="80" ry="30" stroke="rgba(236,72,153,0.3)" stroke-width="1" transform="rotate(60 100 100)"/>
+        <circle cx="100" cy="100" r="8" fill="url(#qg)"/>
+        <line x1="100" y1="100" x2="100" y2="24" stroke="var(--cyan)" stroke-width="2" stroke-dasharray="4,3"/>
+        <circle cx="100" cy="24" r="5" fill="var(--cyan)"/>
+        <text x="108" y="22" fill="var(--cyan)" font-size="11" font-family="monospace">|0⟩</text>
+        <line x1="100" y1="100" x2="145" y2="168" stroke="var(--purple2)" stroke-width="2" stroke-dasharray="4,3"/>
+        <circle cx="145" cy="168" r="5" fill="var(--purple2)"/>
+        <text x="148" y="172" fill="var(--purple2)" font-size="11" font-family="monospace">|1⟩</text>
+        <defs>
+          <radialGradient id="qg"><stop offset="0%" stop-color="#00D4FF"/><stop offset="100%" stop-color="#7B5CF0"/></radialGradient>
+        </defs>
+      </svg>
+    </div>
+
+    <div class="cards-grid" style="margin-top:2rem;">
+      <div class="card">
+        <div class="card-icon pink">📖</div>
+        <h3>Quantum for Beginners</h3>
+        <p>Superposition, entanglement, and interference — intuitive explanations with zero advanced maths required.</p>
+        <a class="card-link" onclick="showPage('blog')">Start Here →</a>
+      </div>
+      <div class="card">
+        <div class="card-icon cyan">🔬</div>
+        <h3>Free Quantum Simulators</h3>
+        <p>IBM Quantum Experience, Quirk, Qiskit Aer, and Microsoft Azure Quantum — all free, no download needed.</p>
+        <a class="card-link" onclick="showPage('affiliate')">Try Simulators →</a>
+      </div>
+      <div class="card">
+        <div class="card-icon purple">📘</div>
+        <h3>Quantum Glossary</h3>
+        <p>100+ terms defined: qubit, gate, circuit, decoherence, quantum advantage, NISQ, Grover's algorithm, and more.</p>
+        <a class="card-link" onclick="showPage('resources')">Open Glossary →</a>
+      </div>
+    </div>
+
+    <div class="circuit-card reveal" style="margin-top:2rem;">
+      <div style="font-size:.7rem;color:var(--text3);margin-bottom:.75rem;letter-spacing:1px;text-transform:uppercase;">Sample: Bell State Circuit (Qiskit)</div>
+<pre><span class="wire">q0: ──</span><span class="gate">H</span><span class="wire">──●──</span>
+           <span class="wire">     │</span>
+<span class="wire">q1: ─────</span><span class="gate">X</span><span class="wire">──</span>
+
+<span style="color:var(--text3)"># Creates: (|00⟩ + |11⟩) / √2</span>
+<span style="color:var(--text3)"># Maximum entanglement achieved ⚛️</span></pre>
+    </div>
+  </section>
+</div>
+
+<!-- ========== RESOURCES PAGE ========== -->
+<div class="page" id="page-resources">
+  <section>
+    <div class="section-tag">Resources</div>
+    <h2 class="section-title">Free Knowledge Library</h2>
+    <p class="section-sub">Downloadable PDFs, cheat sheets, templates, and prompt libraries — all free, created with zero investment.</p>
+    <div class="res-grid">
+      <div class="res-card"><div class="res-icon">📄</div><div class="res-info"><h4>Quantum Computing Starter Kit</h4><p>30-page PDF: circuits, gates, simulators, career roadmap.</p><span class="dl-btn" onclick="toast('Download started! (Demo)')">↓ Download Free PDF</span></div></div>
+      <div class="res-card"><div class="res-icon">☁️</div><div class="res-info"><h4>Cloud Architecture Templates</h4><p>10 ready-to-use diagrams: serverless, microservices, multi-cloud.</p><span class="dl-btn" onclick="toast('Download started! (Demo)')">↓ Download Free</span></div></div>
+      <div class="res-card"><div class="res-icon">🤖</div><div class="res-info"><h4>Prompt Engineering Bible</h4><p>40-page guide to ChatGPT, Claude, Gemini prompt techniques.</p><span class="dl-btn" onclick="toast('Download started! (Demo)')">↓ Download Free PDF</span></div></div>
+      <div class="res-card"><div class="res-icon">📊</div><div class="res-info"><h4>ML Algorithms Cheat Sheet</h4><p>Quick reference: supervised, unsupervised, reinforcement learning.</p><span class="dl-btn" onclick="toast('Download started! (Demo)')">↓ Download Free</span></div></div>
+      <div class="res-card"><div class="res-icon">💼</div><div class="res-info"><h4>AI Consulting Proposal Template</h4><p>Win your first consulting client with this proven template.</p><span class="dl-btn" onclick="toast('Download started! (Demo)')">↓ Download Free</span></div></div>
+      <div class="res-card"><div class="res-icon">🔗</div><div class="res-info"><h4>Federated Learning Explainer</h4><p>FL concepts, frameworks (PySyft, Flower), and use-case guide.</p><span class="dl-btn" onclick="toast('Download started! (Demo)')">↓ Download Free PDF</span></div></div>
+      <div class="res-card"><div class="res-icon">📡</div><div class="res-info"><h4>IoT + Cloud Integration Guide</h4><p>Connect sensors to AWS IoT Core, GCP Pub/Sub, Azure IoT Hub.</p><span class="dl-btn" onclick="toast('Download started! (Demo)')">↓ Download Free</span></div></div>
+      <div class="res-card"><div class="res-icon">💰</div><div class="res-info"><h4>Zero Investment Monetisation Playbook</h4><p>Step-by-step: affiliate, AdSense, digital products, consulting.</p><span class="dl-btn" onclick="toast('₹199 – Buy on Gumroad (Demo)')">★ Premium – ₹199</span></div></div>
+    </div>
+  </section>
+</div>
+
+<!-- ========== AFFILIATE DEALS PAGE ========== -->
+<div class="page" id="page-affiliate">
+  <section>
+    <div class="section-tag">Affiliate Deals</div>
+    <h2 class="section-title">Earn Real Commissions</h2>
+    <p class="section-sub">All affiliate links are disclosed. We earn a commission if you sign up — at no extra cost to you.</p>
+    <div style="overflow-x:auto;border-radius:var(--r2);margin-bottom:2rem;">
+      <table class="aff-table">
+        <thead>
+          <tr><th>Tool</th><th>Category</th><th>Free Tier</th><th>Commission</th><th>Action</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>DigitalOcean</strong></td><td><span class="tag cloud">Cloud</span></td><td>$200 credit</td><td class="earn-badge">$25 / referral</td><td><a class="aff-link" onclick="toast('Redirecting to DigitalOcean... (Demo)')">Sign Up</a></td></tr>
+          <tr><td><strong>Vultr</strong></td><td><span class="tag cloud">Cloud</span></td><td>$100 credit</td><td class="earn-badge">$35 / referral</td><td><a class="aff-link" onclick="toast('Redirecting to Vultr... (Demo)')">Sign Up</a></td></tr>
+          <tr><td><strong>Cloudways</strong></td><td><span class="tag cloud">Cloud</span></td><td>3-day trial</td><td class="earn-badge">Up to $125</td><td><a class="aff-link" onclick="toast('Redirecting to Cloudways... (Demo)')">Sign Up</a></td></tr>
+          <tr><td><strong>Jasper AI</strong></td><td><span class="tag ai">AI</span></td><td>7-day trial</td><td class="earn-badge">30% recurring</td><td><a class="aff-link" onclick="toast('Redirecting to Jasper... (Demo)')">Sign Up</a></td></tr>
+          <tr><td><strong>Copy.ai</strong></td><td><span class="tag ai">AI</span></td><td>Free plan</td><td class="earn-badge">45% recurring</td><td><a class="aff-link" onclick="toast('Redirecting to Copy.ai... (Demo)')">Sign Up</a></td></tr>
+          <tr><td><strong>Hugging Face</strong></td><td><span class="tag ml">ML</span></td><td>Free forever</td><td class="earn-badge">Community</td><td><a class="aff-link" onclick="toast('Redirecting to HuggingFace... (Demo)')">Sign Up</a></td></tr>
+          <tr><td><strong>IBM Quantum</strong></td><td><span class="tag quantum">Quantum</span></td><td>Free access</td><td class="earn-badge">IBM Cloud ref.</td><td><a class="aff-link" onclick="toast('Redirecting to IBM Quantum... (Demo)')">Sign Up</a></td></tr>
+          <tr><td><strong>Coursera</strong></td><td><span class="tag ai">AI</span></td><td>Audit free</td><td class="earn-badge">45% per sale</td><td><a class="aff-link" onclick="toast('Redirecting to Coursera... (Demo)')">Sign Up</a></td></tr>
+          <tr><td><strong>Udemy</strong></td><td><span class="tag ml">ML</span></td><td>Free courses</td><td class="earn-badge">15% per sale</td><td><a class="aff-link" onclick="toast('Redirecting to Udemy... (Demo)')">Sign Up</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.25);border-radius:var(--r);padding:1rem 1.25rem;font-size:.82rem;color:#FCD34D;">
+      ⚡ <strong>Deal of the Week:</strong> DigitalOcean – New users get $200 free credits. Perfect for hosting your first cloud project or portfolio.
+    </div>
+  </section>
+</div>
+
+<!-- ========== TOOLS PAGE ========== -->
+<div class="page" id="page-tools">
+  <section>
+    <div class="section-tag">Free Tools</div>
+    <h2 class="section-title">Browser-Based Dev Tools</h2>
+    <p class="section-sub">No signup, no downloads. Use these tools instantly in your browser.</p>
+    <div class="tools-grid">
+      <!-- Cloud Pricing Estimator -->
+      <div class="tool-card">
+        <span class="tool-badge free">Free</span>
+        <h3>Cloud Pricing Estimator</h3>
+        <p style="color:var(--text2);font-size:.85rem;margin-bottom:1.5rem;">Estimate your monthly cloud spend across AWS, Azure, and GCP.</p>
+        <div class="calc-wrap" style="padding:1.25rem;">
+          <div class="slider-group">
+            <label>vCPUs <span id="vcpuVal">4</span></label>
+            <input type="range" min="1" max="64" value="4" id="vcpuSlider" oninput="calcPrice()"/>
+          </div>
+          <div class="slider-group">
+            <label>RAM (GB) <span id="ramVal">8</span></label>
+            <input type="range" min="1" max="256" value="8" id="ramSlider" oninput="calcPrice()"/>
+          </div>
+          <div class="slider-group">
+            <label>Storage (GB) <span id="storVal">100</span></label>
+            <input type="range" min="10" max="2000" value="100" id="storSlider" oninput="calcPrice()"/>
+          </div>
+          <div class="calc-row">
+            <div class="cloud-col">
+              <h4 class="aws">AWS</h4>
+              <div class="price-display aws" id="awsPrice">$26</div>
+              <div class="price-label">per month</div>
+            </div>
+            <div class="cloud-col">
+              <h4 class="azure">Azure</h4>
+              <div class="price-display azure" id="azurePrice">$28</div>
+              <div class="price-label">per month</div>
+            </div>
+            <div class="cloud-col">
+              <h4 class="gcp">GCP</h4>
+              <div class="price-display gcp" id="gcpPrice">$24</div>
+              <div class="price-label">per month</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quantum Circuit Sandbox -->
+      <div class="tool-card">
+        <span class="tool-badge free">Free</span>
+        <h3>Quantum Circuit Sandbox</h3>
+        <p style="color:var(--text2);font-size:.85rem;margin-bottom:1.5rem;">Build simple quantum circuits and visualise state vectors.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:1rem;" id="gateGrid">
+          <!-- generated by JS -->
+        </div>
+        <div class="circuit-card" id="circuitDisplay" style="min-height:80px;">
+          <div style="color:var(--text3);font-size:.8rem;">Click gates above to build a circuit</div>
+        </div>
+        <button class="btn-outline" style="width:100%;margin-top:.75rem;font-size:.8rem;padding:.5rem 1rem;" onclick="clearCircuit()">Clear Circuit</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ========== BLOG PAGE ========== -->
+<div class="page" id="page-blog">
+  <section>
+    <div class="section-tag">Blog</div>
+    <h2 class="section-title">Latest Articles</h2>
+    <p class="section-sub">In-depth guides, tutorials, and insights on Cloud, AI/ML, Quantum Computing, and zero-investment monetisation.</p>
+    <div class="blog-grid">
+      <div class="post-card"><div class="post-img c1">☁️</div><div class="post-body"><div class="post-tag">Cloud</div><h3>Top 5 Free Cloud Credits in 2024</h3><p>AWS, GCP, Azure, DO — claim up to $1,350 in free cloud credits this year.</p><div class="post-meta"><span>8 min</span><span>Free credits</span></div></div></div>
+      <div class="post-card"><div class="post-img c2">🤖</div><div class="post-body"><div class="post-tag">AI Tools</div><h3>10 AI Tools That Pay You to Use Them</h3><p>Recurring affiliate commissions from AI tools you'd use anyway.</p><div class="post-meta"><span>6 min</span><span>Monetisation</span></div></div></div>
+      <div class="post-card"><div class="post-img c3">⚛️</div><div class="post-body"><div class="post-tag">Quantum</div><h3>Beginner's Guide to Quantum Computing</h3><p>Qubits, superposition, and entanglement — no maths required.</p><div class="post-meta"><span>12 min</span><span>Beginner</span></div></div></div>
+      <div class="post-card"><div class="post-img c4">📡</div><div class="post-body"><div class="post-tag">IoT</div><h3>IoT + ML: Deploy Models on Edge Devices</h3><p>TensorFlow Lite on Raspberry Pi — a complete step-by-step project.</p><div class="post-meta"><span>10 min</span><span>Project</span></div></div></div>
+      <div class="post-card"><div class="post-img c5">🔗</div><div class="post-body"><div class="post-tag">Federated Learning</div><h3>What Is Federated Learning? (Plain English)</h3><p>Privacy-first ML — how your phone trains AI without sharing your data.</p><div class="post-meta"><span>7 min</span><span>Explainer</span></div></div></div>
+      <div class="post-card"><div class="post-img c6">💰</div><div class="post-body"><div class="post-tag">Monetisation</div><h3>How I'd Earn ₹50K/Month from a Tech Blog</h3><p>Affiliate + AdSense + digital products — a zero-investment blueprint.</p><div class="post-meta"><span>9 min</span><span>Strategy</span></div></div></div>
+    </div>
+  </section>
+</div>
+
+<!-- ========== CONTACT PAGE ========== -->
+<div class="page" id="page-contact">
+  <section>
+    <div class="section-tag">Contact / Book a Call</div>
+    <h2 class="section-title">Let's Talk Tech</h2>
+    <p class="section-sub">Need cloud advice, AI consulting, or just want to collab? Drop a message or book a free 15-min discovery call.</p>
+    <div class="contact-grid">
+      <div class="contact-form">
+        <div class="form-group"><label>Your Name</label><input type="text" placeholder="Rahul Sharma"/></div>
+        <div class="form-group"><label>Email</label><input type="email" placeholder="rahul@company.com"/></div>
+        <div class="form-group"><label>I Need Help With</label>
+          <select>
+            <option>Cloud Migration</option>
+            <option>AI/ML Consulting</option>
+            <option>Quantum Computing</option>
+            <option>IoT Integration</option>
+            <option>Federated Learning</option>
+            <option>Monetisation Strategy</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Message</label><textarea placeholder="Tell me about your project or question..."></textarea></div>
+        <button class="btn-primary" style="width:100%;" onclick="toast('Message sent! We\'ll reply within 24h.')">Send Message</button>
+        <button class="cal-btn" onclick="toast('Opening Cal.com booking... (Demo)')">📅 Book a Free 15-Min Call</button>
+      </div>
+      <div class="contact-info">
+        <h3>Why Reach Out?</h3>
+        <div class="contact-item">
+          <div class="contact-item-icon" style="background:rgba(0,212,255,.1);">☁️</div>
+          <div><h4>Cloud Consulting</h4><p style="color:var(--text2);font-size:.85rem;">Get free advice on cloud migration, cost optimisation, and architecture design.</p></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon" style="background:rgba(123,92,240,.1);">🤖</div>
+          <div><h4>AI/ML Projects</h4><p style="color:var(--text2);font-size:.85rem;">Prototype AI features, integrate ML APIs, or build your first ML pipeline.</p></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon" style="background:rgba(236,72,153,.1);">⚛️</div>
+          <div><h4>Quantum Exploration</h4><p style="color:var(--text2);font-size:.85rem;">Quantum readiness assessment, algorithm exploration, and IBM Quantum guidance.</p></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon" style="background:rgba(16,185,129,.1);">💰</div>
+          <div><h4>Monetisation Strategy</h4><p style="color:var(--text2);font-size:.85rem;">Build your zero-investment tech revenue stream — affiliate, consulting, and products.</p></div>
+        </div>
+        <div style="background:rgba(123,92,240,.08);border:1px solid var(--border);border-radius:var(--r);padding:1rem;margin-top:1rem;">
+          <div style="font-size:.7rem;font-weight:700;letter-spacing:2px;color:var(--text3);text-transform:uppercase;margin-bottom:.4rem;">Response Time</div>
+          <div style="font-size:.9rem;font-weight:700;">Within 24 hours</div>
+          <div style="font-size:.75rem;color:var(--text2);margin-top:.25rem;">Mon–Sat, 9am–8pm IST</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo-f">CLOUD VERSE</div>
+        <p>Democratising Cloud, AI, ML & Quantum Computing. Earn real income with zero upfront investment.</p>
+        <div class="social-links" style="margin-top:1rem;">
+          <a onclick="toast('Twitter (Demo)')">𝕏</a>
+          <a onclick="toast('LinkedIn (Demo)')">in</a>
+          <a onclick="toast('GitHub (Demo)')">⌥</a>
+          <a onclick="toast('YouTube (Demo)')">▶</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Technology</h4>
+        <a onclick="showPage('cloud')">Cloud Computing</a>
+        <a onclick="showPage('aiml')">AI / Machine Learning</a>
+        <a onclick="showPage('quantum')">Quantum Computing</a>
+        <a onclick="showPage('aiml')">Federated Learning</a>
+        <a onclick="showPage('aiml')">IoT + ML</a>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <a onclick="showPage('resources')">Free eBooks</a>
+        <a onclick="showPage('resources')">Cheat Sheets</a>
+        <a onclick="showPage('tools')">Free Tools</a>
+        <a onclick="showPage('affiliate')">Affiliate Deals</a>
+        <a onclick="showPage('blog')">Blog</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a onclick="toast('About page coming soon!')">About Us</a>
+        <a onclick="showPage('contact')">Contact</a>
+        <a onclick="toast('Privacy Policy (Demo)')">Privacy Policy</a>
+        <a onclick="toast('Terms of Use (Demo)')">Terms of Use</a>
+        <a onclick="toast('Disclaimer (Demo)')">Disclaimer</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 Cloud Verse (cloudverse.co.in) · All rights reserved · Affiliate links disclosed</p>
+      <p style="color:var(--purple2);font-size:.72rem;">100% Bootstrapped · Zero Investment Model</p>
+    </div>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ---- PAGE ROUTING ----
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const el=document.getElementById('page-'+id);
+  if(el){el.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+  revealAll();
+}
+
+// ---- MOBILE MENU ----
+function toggleMenu(){
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+// ---- TOAST ----
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+// ---- SUBSCRIBE ----
+function subscribe(){
+  const v=document.getElementById('nlEmail').value;
+  if(v&&v.includes('@')){toast('Subscribed! Welcome to Quantum & Cloud Insider 🚀');}
+  else{toast('Please enter a valid email address.');}
+}
+
+// ---- CLOUD PRICING CALCULATOR ----
+function calcPrice(){
+  const c=+document.getElementById('vcpuSlider').value;
+  const r=+document.getElementById('ramSlider').value;
+  const s=+document.getElementById('storSlider').value;
+  document.getElementById('vcpuVal').textContent=c;
+  document.getElementById('ramVal').textContent=r;
+  document.getElementById('storVal').textContent=s;
+  const base=c*3.5+r*0.6+s*0.08;
+  document.getElementById('awsPrice').textContent='$'+Math.round(base*1.05);
+  document.getElementById('azurePrice').textContent='$'+Math.round(base*1.10);
+  document.getElementById('gcpPrice').textContent='$'+Math.round(base*0.97);
+}
+
+// ---- QUANTUM CIRCUIT ----
+const gates=[{n:'H',d:'Hadamard – creates superposition',c:'var(--cyan)'},{n:'X',d:'Pauli-X (NOT gate)',c:'var(--purple2)'},{n:'Y',d:'Pauli-Y gate',c:'var(--pink)'},{n:'Z',d:'Pauli-Z gate',c:'var(--amber)'},{n:'CNOT',d:'Controlled-NOT (entanglement)',c:'var(--green)'},{n:'T',d:'T gate (π/8)',c:'#F9A8D4'}];
+const circuit=[];
+function buildGateGrid(){
+  const g=document.getElementById('gateGrid');
+  if(!g)return;
+  g.innerHTML=gates.map(gate=>`<button onclick="addGate('${gate.n}','${gate.d}')" style="background:rgba(0,0,0,.3);border:1px solid ${gate.c}40;color:${gate.c};padding:.5rem;border-radius:8px;font-family:monospace;font-weight:700;font-size:.85rem;cursor:pointer;transition:.2s;" onmouseover="this.style.background='${gate.c}20'" onmouseout="this.style.background='rgba(0,0,0,.3)'">${gate.n}</button>`).join('');
+}
+function addGate(name,desc){
+  circuit.push(name);
+  updateCircuitDisplay();
+  toast(name+' gate added – '+desc);
+}
+function clearCircuit(){circuit.length=0;updateCircuitDisplay();}
+function updateCircuitDisplay(){
+  const d=document.getElementById('circuitDisplay');
+  if(!d)return;
+  if(circuit.length===0){d.innerHTML='<div style="color:var(--text3);font-size:.8rem;">Click gates above to build a circuit</div>';return;}
+  const wire='q0: ──'+circuit.map(g=>`<span style="color:var(--cyan2)">${g}</span>`).join('──')+'──';
+  d.innerHTML=wire;
+}
+
+// ---- SCROLL REVEAL ----
+function revealAll(){
+  setTimeout(()=>{
+    document.querySelectorAll('.reveal').forEach(el=>{
+      el.classList.add('visible');
+    });
+  },100);
+}
+
+// ---- INIT ----
+window.addEventListener('DOMContentLoaded',()=>{
+  buildGateGrid();
+  revealAll();
+  // Animate hero stats numbers
+  document.querySelectorAll('.stat-num').forEach(el=>{
+    el.style.opacity='0';
+    setTimeout(()=>{el.style.transition='opacity .6s';el.style.opacity='1';},300);
+  });
+});
+</script>
+</body>
+</html>
